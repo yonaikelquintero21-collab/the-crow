@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ShoppingBag, Menu, X, Instagram } from 'lucide-react';
+import React from 'react';
+import { ShoppingBag, Instagram } from 'lucide-react';
 import { THE_CROWN_INFO } from '../data/menuData';
 
 interface NavbarProps {
@@ -25,8 +25,6 @@ function TikTokIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   const navLinks = [
     { label: 'Especialidades', href: '#especialidades' },
     { label: 'La Carta', href: '#carta' },
@@ -36,19 +34,19 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#2A241E] bg-[#0B0A09]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand */}
-        <a href="#" className="flex items-center gap-3 group">
+        <a href="#" className="flex min-w-0 items-center gap-2.5 sm:gap-3 group">
           <img
             src="/images/crown-logo.jpg"
             alt="Logo The Crown Juguería y Sanguchería Peruana"
-            className="h-11 w-11 rounded-full border border-[#D4A843]/60 object-cover transition-transform duration-300 group-hover:scale-105"
+            className="h-10 w-10 shrink-0 rounded-full border border-[#D4A843]/60 object-cover transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11"
           />
-          <div>
-            <span className="font-display block text-2xl font-extrabold uppercase tracking-tight leading-none text-[#FAF6EE]">
+          <div className="min-w-0">
+            <span className="font-display block truncate text-xl font-extrabold uppercase tracking-tight leading-none text-[#FAF6EE] sm:text-2xl">
               THE <span className="text-[#D4A843]">CROWN</span>
             </span>
-            <span className="block whitespace-nowrap text-[10px] font-medium tracking-wide text-[#B8AFA3] mt-0.5 sm:text-[11px]">
+            <span className="block truncate text-[10px] font-medium tracking-wide text-[#B8AFA3] mt-0.5 sm:text-[11px]">
               Juguería y Sanguchería · Ica
             </span>
           </div>
@@ -68,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={THE_CROWN_INFO.instagramUrl}
             target="_blank"
@@ -92,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex items-center gap-2 rounded-full bg-[#D4A843] px-4 py-2 text-sm font-semibold text-[#0B0A09] shadow-md transition-all hover:bg-[#E9C46A] active:scale-[0.98]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#D4A843] px-3.5 py-2 text-xs font-bold text-[#0B0A09] shadow-md transition-all hover:bg-[#E9C46A] active:scale-[0.98] sm:gap-2 sm:px-4 sm:text-sm"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>Pedido</span>
@@ -102,55 +100,8 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
               </span>
             )}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#2A241E] text-[#FAF6EE] lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
-
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <div className="border-t border-[#2A241E] bg-[#110F0D] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-[#FAF6EE] hover:bg-[#1C1916] hover:text-[#D4A843]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="mt-2 flex items-center gap-3 border-t border-[#2A241E] pt-3">
-              <a
-                href={THE_CROWN_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D6CEC2] hover:text-[#D4A843]"
-              >
-                <Instagram className="h-4 w-4" />
-                {THE_CROWN_INFO.instagramHandle}
-              </a>
-              <a
-                href={THE_CROWN_INFO.tiktokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D6CEC2] hover:text-[#D4A843]"
-              >
-                <TikTokIcon className="h-4 w-4" />
-                {THE_CROWN_INFO.tiktokHandle}
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
     </header>
   );
 };

@@ -37,7 +37,6 @@ export function App() {
       }
       return [...prev, { key, item, variant, quantity: 1 }];
     });
-    setDrawerOpen(true);
   };
 
   const handleQuickAddCombo = () => {
