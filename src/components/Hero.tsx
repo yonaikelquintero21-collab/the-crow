@@ -59,18 +59,18 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
           />
         </AnimatePresence>
 
-        {/* Animated warm golden ambient background orbs */}
+        {/* Animated warm golden ambient background orbs (desktop only for low-end mobile smoothness) */}
         <motion.div
           aria-hidden="true"
           animate={{ opacity: [0.2, 0.34, 0.2], scale: [1, 1.14, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#D4A843]/25 blur-[110px]"
+          className="pointer-events-none hidden md:block absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#D4A843]/25 blur-[110px]"
         />
         <motion.div
           aria-hidden="true"
           animate={{ opacity: [0.14, 0.28, 0.14], x: [0, 30, 0] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute right-10 bottom-16 h-80 w-80 rounded-full bg-[#E9C46A]/20 blur-[120px]"
+          className="pointer-events-none hidden md:block absolute right-10 bottom-16 h-80 w-80 rounded-full bg-[#E9C46A]/20 blur-[120px]"
         />
 
         {/* High-contrast editorial vignette */}

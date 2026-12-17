@@ -53,8 +53,22 @@
   display: flex;
   width: max-content;
   animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.perf-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
 }

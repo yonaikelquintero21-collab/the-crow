@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Instagram, ExternalLink, MapPin } from 'lucide-react';
 import { THE_CROWN_INFO } from '../data/menuData';
@@ -21,6 +21,26 @@ function TikTokIcon({ className = 'w-4 h-4' }: { className?: string }) {
 }
 
 export const StorefrontGallery: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   const galleryPhotos = [
     {
       src: '/images/royal-gourmet.jpg',
@@ -76,12 +96,13 @@ export const StorefrontGallery: React.FC = () => {
           <div className="relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#070606] shadow-2xl">
             <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden">
               <video
+                ref={videoRef}
                 src="/videos/crown-night-2.mp4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 disablePictureInPicture
                 disableRemotePlayback
                 controlsList="nodownload nofullscreen noremoteplayback"

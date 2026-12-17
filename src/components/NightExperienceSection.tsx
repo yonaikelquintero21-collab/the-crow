@@ -1,22 +1,43 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Moon, Flame, ArrowDown } from 'lucide-react';
 
 export const NightExperienceSection: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="noches"
       className="relative overflow-hidden border-y border-[#1F1A15] bg-[#070606]"
     >
       <div className="relative flex min-h-[420px] items-center sm:min-h-[500px] lg:min-h-[560px]">
-        {/* Background Nocturnal Animation Video (non-interactive, no native controls/PiP) */}
+        {/* Background Nocturnal Animation Video (plays only when visible for 60fps mobile perf) */}
         <video
+          ref={videoRef}
           src="/videos/crown-night.mp4"
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           disablePictureInPicture
           disableRemotePlayback
           controlsList="nodownload nofullscreen noremoteplayback"
@@ -34,12 +55,12 @@ export const NightExperienceSection: React.FC = () => {
           }}
         />
 
-        {/* Subtle Moonlight / Warm Ember Glow */}
+        {/* Subtle Moonlight / Warm Ember Glow (desktop only) */}
         <motion.div
           aria-hidden="true"
           animate={{ opacity: [0.16, 0.28, 0.16], scale: [1, 1.12, 1] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-[#D4A843]/20 blur-[110px]"
+          className="pointer-events-none hidden md:block absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-[#D4A843]/20 blur-[110px]"
         />
 
         {/* Content */}

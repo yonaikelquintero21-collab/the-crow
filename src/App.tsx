@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
+import { ScrollNavBar } from './components/ScrollNavBar';
 import { Hero } from './components/Hero';
 import { FeaturedCombos } from './components/FeaturedCombos';
 import { NightExperienceSection } from './components/NightExperienceSection';
@@ -35,6 +37,7 @@ export function App() {
       }
       return [...prev, { key, item, variant, quantity: 1 }];
     });
+    setDrawerOpen(true);
   };
 
   const handleQuickAddCombo = () => {
@@ -60,8 +63,10 @@ export function App() {
   const totalCount = cart.reduce((sum, e) => sum + e.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#0B0A09] text-[#FAF6EE]">
-      <Navbar cartCount={totalCount} onOpenCart={() => setDrawerOpen(true)} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#0B0A09] text-[#FAF6EE]">
+        <Navbar cartCount={totalCount} onOpenCart={() => setDrawerOpen(true)} />
+        <ScrollNavBar />
 
       <main>
         <Hero onQuickAddCombo={handleQuickAddCombo} />
@@ -95,6 +100,7 @@ export function App() {
         <span>WhatsApp</span>
       </a>
     </div>
+    </MotionConfig>
   );
 }
 

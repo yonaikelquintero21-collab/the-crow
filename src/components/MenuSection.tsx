@@ -54,7 +54,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onAddItem }) => {
   return (
     <section
       id="carta"
-      className="border-t border-[#2A241E] bg-[#0F0D0B] py-16 sm:py-20 lg:py-24 overflow-hidden"
+      className="perf-section border-t border-[#2A241E] bg-[#0F0D0B] py-16 sm:py-20 lg:py-24 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -158,6 +158,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onAddItem }) => {
                         src={item.image}
                         alt={item.name}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       {item.badge && (
