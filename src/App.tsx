@@ -3,6 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeaturedCombos } from './components/FeaturedCombos';
+import { NightExperienceSection } from './components/NightExperienceSection';
 import { MenuSection } from './components/MenuSection';
 import { StorefrontGallery } from './components/StorefrontGallery';
 import { LocationFooter } from './components/LocationFooter';
@@ -65,6 +66,7 @@ export function App() {
       <main>
         <Hero onQuickAddCombo={handleQuickAddCombo} />
         <FeaturedCombos onAddItem={handleAddItem} />
+        <NightExperienceSection />
         <MenuSection onAddItem={handleAddItem} />
         <StorefrontGallery />
       </main>
