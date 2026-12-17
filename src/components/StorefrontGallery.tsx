@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Instagram, ExternalLink, MapPin } from 'lucide-react';
 import { THE_CROWN_INFO } from '../data/menuData';
 
@@ -29,7 +30,7 @@ export const StorefrontGallery: React.FC = () => {
     {
       src: '/images/doble-carne.jpg',
       alt: 'Doble Carne Royal',
-      label: 'Doble Carne',
+      label: 'Doble Carne Royal',
     },
     {
       src: '/images/triple-peruano.jpg',
@@ -37,22 +38,46 @@ export const StorefrontGallery: React.FC = () => {
       label: 'Triple Peruano',
     },
     {
+      src: '/images/pollo-crocante.jpg',
+      alt: 'Pollo Crocante con Papas Doradas',
+      label: 'Pollo Crocante',
+    },
+    {
       src: '/images/batido-cremoso.jpg',
       alt: 'Jugos y Batidos Naturales',
       label: 'Jugos & Batidos',
     },
+    {
+      src: '/images/hero-royal.jpg',
+      alt: 'Combo Real de The Crown',
+      label: 'Combo Real',
+    },
+    {
+      src: '/images/sabor-peruano.jpg',
+      alt: 'Sánguches y papas recién hechos',
+      label: 'Sazón al Instante',
+    },
   ];
 
+  // Duplicate list for seamless infinite marquee loop
+  const marqueeItems = [...galleryPhotos, ...galleryPhotos];
+
   return (
-    <section id="local" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="local" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24 overflow-hidden">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        {/* Real Storefront Photo */}
-        <div className="lg:col-span-6">
-          <div className="relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210]">
+        {/* High-Resolution Crisp Food Spread Photo */}
+        <motion.div
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-6"
+        >
+          <div className="relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] shadow-xl">
             <img
-              src="/images/crown-cover.jpg"
-              alt="Fachada de The Crown Juguería y Sanguchería Peruana en Av. J.J. Elías 430, Ica"
-              className="aspect-[16/10] w-full object-cover"
+              src="/images/sabor-peruano.jpg"
+              alt="Hamburguesa artesanal y papas doradas de The Crown en Ica"
+              className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105"
             />
             <div className="border-t border-[#2A241E] bg-[#141210] px-5 py-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 text-sm text-[#FAF6EE]">
@@ -70,18 +95,24 @@ export const StorefrontGallery: React.FC = () => {
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Brand Story & Socials */}
-        <div className="lg:col-span-6">
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-6"
+        >
           <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-4xl">
             Sabor Peruano en el Corazón de Ica
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#D6CEC2]">
-            En <strong className="text-[#FAF6EE]">The Crown</strong> combinamos la tradición de la
-            juguería peruana de frutas frescas con sánguches y hamburguesas artesanales hechos al
-            instante. Ya sea para empezar la mañana o disfrutar una cena con amigos, te esperamos
-            en nuestra esquina de la Av. J.J. Elías.
+            En <strong className="text-[#FAF6EE]">The Crown</strong> cada mañana y cada noche tienen
+            un sabor especial. Preparamos jugos de pura fruta fresca y sánguches artesanales al
+            momento, con el cariño y la sazón que nos caracteriza en la Av. J.J. Elías. Ven a
+            compartir en nuestro local o pide directo a tu puerta.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -115,27 +146,34 @@ export const StorefrontGallery: React.FC = () => {
               <ExternalLink className="h-3.5 w-3.5 text-[#D4A843]" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Photo Strip */}
-      <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {galleryPhotos.map((photo) => (
-          <div
-            key={photo.label}
-            className="group relative overflow-hidden rounded-xl border border-[#2A241E] bg-[#141210]"
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              loading="lazy"
-              className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0A09]/90 via-[#0B0A09]/40 to-transparent p-3">
-              <span className="text-xs font-semibold text-[#FAF6EE]">{photo.label}</span>
-            </div>
+      {/* Animated Continuous Food Carousel Strip */}
+      <div className="mt-14 relative">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0B0A09] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#0B0A09] to-transparent" />
+
+        <div className="overflow-hidden">
+          <div className="animate-marquee gap-4">
+            {marqueeItems.map((photo, index) => (
+              <div
+                key={`${photo.label}-${index}`}
+                className="group relative w-56 shrink-0 overflow-hidden rounded-xl border border-[#2A241E] bg-[#141210] sm:w-64"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0A09]/95 via-[#0B0A09]/45 to-transparent p-3">
+                  <span className="text-xs font-semibold text-[#FAF6EE]">{photo.label}</span>
+                </div>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

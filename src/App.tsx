@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { FeaturedCombos } from './components/FeaturedCombos';
@@ -75,11 +75,12 @@ export function App() {
         href={THE_CROWN_INFO.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Escribir por WhatsApp a The Crown (${THE_CROWN_INFO.phoneDisplay})`}
-        title={`WhatsApp ${THE_CROWN_INFO.phoneDisplay}`}
-        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#D4A843] text-[#0B0A09] shadow-xl transition-transform hover:scale-105 hover:bg-[#E9C46A]"
+        aria-label="Escribir por WhatsApp a The Crown"
+        title="WhatsApp The Crown"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#E9C46A]/40 bg-[#D4A843] px-4 py-3 text-sm font-bold text-[#0B0A09] shadow-xl transition-transform hover:scale-105 hover:bg-[#E9C46A]"
       >
-        <Phone className="h-5 w-5" />
+        <MessageCircle className="h-4 w-4" />
+        <span>WhatsApp</span>
       </a>
     </div>
   );

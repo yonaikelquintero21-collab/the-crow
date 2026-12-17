@@ -91,9 +91,9 @@ export const LocationFooter: React.FC = () => {
                   href={THE_CROWN_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#FAF6EE] hover:text-[#D4A843] tabular-nums transition-colors"
+                  className="font-medium text-[#D4A843] hover:underline transition-colors"
                 >
-                  {THE_CROWN_INFO.phoneFull}
+                  Pedir por WhatsApp
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

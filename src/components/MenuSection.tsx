@@ -51,8 +51,8 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onAddItem }) => {
               Nuestra Carta
             </h2>
             <p className="mt-2 max-w-xl text-base text-[#B8AFA3]">
-              Elige tus sánguches, combos y jugos favoritos para armar tu pedido directo por
-              WhatsApp.
+              Elige tu antojo del día: desde un jugo natural bien frío hasta una Royal gourmet
+              recién hecha, y arma tu pedido directo por WhatsApp.
             </p>
           </div>
 

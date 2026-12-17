@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, MapPin, Clock, Phone, Utensils } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, MapPin, Clock, MessageCircle, Utensils, ChevronDown } from 'lucide-react';
 import { THE_CROWN_INFO } from '../data/menuData';
 
 interface HeroProps {
@@ -9,42 +10,81 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
   return (
     <section className="relative overflow-hidden bg-[#0B0A09]">
-      {/* Background Hero Photo */}
-      <div className="relative min-h-[78vh] flex items-center">
-        <img
+      {/* Background Hero Photo with subtle Ken Burns motion & ambient glow */}
+      <div className="relative min-h-[82vh] flex items-center">
+        <motion.img
           src="/images/hero-royal.jpg"
           alt="Royal Gourmet con papas doradas y jugo natural de The Crown en Ica"
+          initial={{ scale: 1.02 }}
+          animate={{ scale: [1.02, 1.08, 1.02] }}
+          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
+
+        {/* Animated warm golden ambient background orbs */}
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.22, 0.38, 0.22], scale: [1, 1.15, 1] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#D4A843]/25 blur-[110px]"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.15, 0.3, 0.15], x: [0, 30, 0] }}
+          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute right-10 bottom-16 h-80 w-80 rounded-full bg-[#E9C46A]/20 blur-[120px]"
+        />
+
         {/* High-contrast editorial vignette */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(11,10,9,0.95) 0%, rgba(11,10,9,0.82) 48%, rgba(11,10,9,0.38) 100%), linear-gradient(180deg, rgba(11,10,9,0.35) 0%, rgba(11,10,9,0.92) 100%)',
+              'linear-gradient(90deg, rgba(11,10,9,0.95) 0%, rgba(11,10,9,0.8) 50%, rgba(11,10,9,0.35) 100%), linear-gradient(180deg, rgba(11,10,9,0.3) 0%, rgba(11,10,9,0.92) 100%)',
           }}
         />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-2xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl leading-[1.06]">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-4xl font-bold tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl leading-[1.06]"
+            >
               The Crown
-              <span className="mt-2 block text-2xl font-medium text-[#D4A843] sm:text-3xl lg:text-4xl">
+              <motion.span
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-2 block text-2xl font-medium text-[#D4A843] sm:text-3xl lg:text-4xl"
+              >
                 Juguería y Sanguchería Peruana
-              </span>
-            </h1>
+              </motion.span>
+            </motion.h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E3DDD3] sm:text-lg">
-              Sánguches artesanales a la plancha, hamburguesas Royal gourmet, pollo crocante y
-              jugos de fruta natural preparados al instante en el corazón de Ica.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 max-w-xl text-base leading-relaxed text-[#E3DDD3] sm:text-lg"
+            >
+              El auténtico gusto peruano en cada bocado: sánguches artesanales recién salidos de la
+              plancha, hamburguesas Royal doradas, pollo crocante y jugos de fruta fresca hechos al
+              instante para alegrar tu día en Ica.
+            </motion.p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+            >
               <a
                 href="#carta"
                 className="inline-flex items-center gap-2 rounded-full bg-[#D4A843] px-6 py-3.5 text-sm font-bold text-[#0B0A09] shadow-lg transition-all hover:bg-[#E9C46A] active:scale-[0.98]"
               >
-                <span>Ver la Carta</span>
+                <span>Explorar la Carta</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
@@ -54,8 +94,8 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-[#FAF6EE]/30 bg-[#141210]/80 px-6 py-3.5 text-sm font-semibold text-[#FAF6EE] transition-colors hover:border-[#D4A843] hover:text-[#D4A843]"
               >
-                <Phone className="h-4 w-4 text-[#D4A843]" />
-                <span>Pedir por WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[#D4A843]" />
+                <span>WhatsApp</span>
               </a>
 
               <button
@@ -65,9 +105,26 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
               >
                 <span>+ Agregar Combo Real</span>
               </button>
-            </div>
+            </motion.div>
           </div>
         </div>
+
+        {/* Animated Scroll Prompt */}
+        <motion.a
+          href="#especialidades"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.75, duration: 0.6 }}
+          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium text-[#D6CEC2] transition-colors hover:text-[#D4A843]"
+        >
+          <span>Desliza para descubrir</span>
+          <motion.span
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="h-4 w-4 text-[#D4A843]" />
+          </motion.span>
+        </motion.a>
       </div>
 
       {/* Grounded Info Strip */}
@@ -97,17 +154,22 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
             </div>
           </div>
 
-          <div className="flex items-start gap-3.5 px-5 py-4">
-            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />
+          <a
+            href={THE_CROWN_INFO.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-3.5 px-5 py-4 transition-colors hover:bg-[#191512]"
+          >
+            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#B8AFA3]">
-                Delivery Directo
+                Pedidos y Delivery
               </p>
-              <p className="mt-0.5 text-sm font-medium text-[#FAF6EE] tabular-nums">
-                {THE_CROWN_INFO.phoneFull}
+              <p className="mt-0.5 text-sm font-semibold text-[#D4A843]">
+                Escribir por WhatsApp
               </p>
             </div>
-          </div>
+          </a>
 
           <div className="flex items-start gap-3.5 px-5 py-4">
             <Utensils className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Plus, Sparkles } from 'lucide-react';
 import { MENU_ITEMS, MenuItem } from '../data/menuData';
 
@@ -13,20 +14,32 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
 
   return (
     <section id="especialidades" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mb-10 max-w-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-10 max-w-2xl"
+      >
         <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-4xl">
-          Especialidades de la Casa
+          Favoritos que Enamoran
         </h2>
         <p className="mt-3 text-base text-[#B8AFA3]">
-          Desde desayunos con masa madre y jugos recién exprimidos hasta cenas contundentes a la
-          plancha.
+          Desde un desayuno con pan de masa madre y jugo recién exprimido hasta una cena contundente
+          salida de la plancha.
         </p>
-      </div>
+      </motion.div>
 
       {/* Asymmetric editorial layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Large Feature Panel */}
-        <article className="group relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] lg:col-span-7 flex flex-col justify-between">
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="group relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] lg:col-span-7 flex flex-col justify-between"
+        >
           <div className="relative h-72 sm:h-80 overflow-hidden">
             <img
               src={comboReal.image}
@@ -61,13 +74,17 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
               </button>
             </div>
           </div>
-        </article>
+        </motion.article>
 
         {/* Right Stack of Two Secondary Features */}
         <div className="flex flex-col gap-6 lg:col-span-5">
-          {[royalGourmet, polloCrocante].map((item) => (
-            <article
+          {[royalGourmet, polloCrocante].map((item, idx) => (
+            <motion.article
               key={item.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
               className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] sm:flex-row lg:flex-row"
             >
               <div className="relative h-48 w-full shrink-0 overflow-hidden sm:h-auto sm:w-44">
@@ -98,7 +115,7 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
                   </button>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
