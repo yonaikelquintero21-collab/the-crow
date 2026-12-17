@@ -1,0 +1,88 @@
+import { useState } from 'react';
+import { Phone } from 'lucide-react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { FeaturedCombos } from './components/FeaturedCombos';
+import { MenuSection } from './components/MenuSection';
+import { StorefrontGallery } from './components/StorefrontGallery';
+import { LocationFooter } from './components/LocationFooter';
+import { OrderDrawer, CartEntry } from './components/OrderDrawer';
+import { MENU_ITEMS, MenuItem, THE_CROWN_INFO } from './data/menuData';
+
+export function App() {
+  const [cart, setCart] = useState<CartEntry[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  const handleAddItem = (item: MenuItem, variant?: string) => {
+    const key = `${item.id}::${variant ?? 'default'}`;
+    setCart((prev) => {
+      const existing = prev.find((e) => e.key === key);
+      if (existing) {
+        return prev.map((e) =>
+          e.key === key ? { ...e, quantity: e.quantity + 1 } : e
+        );
+      }
+      return [...prev, { key, item, variant, quantity: 1 }];
+    });
+  };
+
+  const handleQuickAddCombo = () => {
+    const combo = MENU_ITEMS.find((i) => i.id === 'combo-real');
+    if (combo) {
+      handleAddItem(combo, 'Con Royal Gourmet');
+      setDrawerOpen(true);
+    }
+  };
+
+  const handleUpdateQty = (key: string, delta: number) => {
+    setCart((prev) =>
+      prev
+        .map((e) => (e.key === key ? { ...e, quantity: e.quantity + delta } : e))
+        .filter((e) => e.quantity > 0)
+    );
+  };
+
+  const handleRemove = (key: string) => {
+    setCart((prev) => prev.filter((e) => e.key !== key));
+  };
+
+  const totalCount = cart.reduce((sum, e) => sum + e.quantity, 0);
+
+  return (
+    <div className="min-h-screen bg-[#0B0A09] text-[#FAF6EE]">
+      <Navbar cartCount={totalCount} onOpenCart={() => setDrawerOpen(true)} />
+
+      <main>
+        <Hero onQuickAddCombo={handleQuickAddCombo} />
+        <FeaturedCombos onAddItem={handleAddItem} />
+        <MenuSection onAddItem={handleAddItem} />
+        <StorefrontGallery />
+      </main>
+
+      <LocationFooter />
+
+      <OrderDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        entries={cart}
+        onUpdateQty={handleUpdateQty}
+        onRemove={handleRemove}
+        onClear={() => setCart([])}
+      />
+
+      {/* Floating WhatsApp CTA */}
+      <a
+        href={THE_CROWN_INFO.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Escribir por WhatsApp a The Crown (${THE_CROWN_INFO.phoneDisplay})`}
+        title={`WhatsApp ${THE_CROWN_INFO.phoneDisplay}`}
+        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#D4A843] text-[#0B0A09] shadow-xl transition-transform hover:scale-105 hover:bg-[#E9C46A]"
+      >
+        <Phone className="h-5 w-5" />
+      </a>
+    </div>
+  );
+}
+
+export default App;
