@@ -81,9 +81,12 @@ export const StorefrontGallery: React.FC = () => {
                 loop
                 muted
                 playsInline
-                preload="metadata"
-                aria-label="Ambiente nocturno en The Crown Ica"
-                className="h-full w-full object-cover object-center brightness-[0.64] contrast-[1.12] saturate-[0.88]"
+                preload="auto"
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nodownload nofullscreen noremoteplayback"
+                aria-hidden="true"
+                className="pointer-events-none select-none h-full w-full object-cover object-center brightness-[0.64] contrast-[1.12] saturate-[0.88]"
               />
               {/* Deep night shading vignette */}
               <div

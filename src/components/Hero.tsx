@@ -42,7 +42,7 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
   return (
     <section className="relative bg-[#0B0A09]">
       {/* Background Hero Slideshow strictly clipped inside overflow-hidden */}
-      <div className="relative min-h-[82vh] flex items-center overflow-hidden">
+      <div className="relative min-h-[75vh] sm:min-h-[78vh] flex items-center overflow-hidden">
         <AnimatePresence mode="sync">
           <motion.img
             key={HERO_SLIDES[currentSlide].src}

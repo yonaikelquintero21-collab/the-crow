@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             <span className="font-display block text-2xl font-extrabold uppercase tracking-tight leading-none text-[#FAF6EE]">
               THE <span className="text-[#D4A843]">CROWN</span>
             </span>
-            <span className="block text-[11px] font-medium tracking-wide text-[#B8AFA3] mt-0.5">
+            <span className="block whitespace-nowrap text-[10px] font-medium tracking-wide text-[#B8AFA3] mt-0.5 sm:text-[11px]">
               Juguería y Sanguchería · Ica
             </span>
           </div>

@@ -23,7 +23,7 @@ export const LocationFooter: React.FC = () => {
   return (
     <footer
       id="ubicacion"
-      className="border-t border-[#2A241E] bg-[#0F0D0B] pt-16 pb-10 text-[#D6CEC2]"
+      className="border-t border-[#2A241E] bg-[#0F0D0B] pt-16 pb-24 sm:pb-12 text-[#D6CEC2]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">

@@ -1,46 +1,33 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Moon, Flame, ArrowDown, Pause, Play } from 'lucide-react';
+import { Moon, Flame, ArrowDown } from 'lucide-react';
 
 export const NightExperienceSection: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPaused(false);
-    } else {
-      video.pause();
-      setIsPaused(true);
-    }
-  };
-
   return (
     <section
       id="noches"
       className="relative overflow-hidden border-y border-[#1F1A15] bg-[#070606]"
     >
-      <div className="relative flex min-h-[460px] items-center sm:min-h-[520px] lg:min-h-[580px]">
-        {/* Background Nocturnal Video */}
+      <div className="relative flex min-h-[420px] items-center sm:min-h-[500px] lg:min-h-[560px]">
+        {/* Background Nocturnal Animation Video (non-interactive, no native controls/PiP) */}
         <video
-          ref={videoRef}
           src="/videos/crown-night.mp4"
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
-          aria-label="Ambiente nocturno y preparación en The Crown"
-          className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.65] contrast-[1.12] saturate-[0.9]"
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nodownload nofullscreen noremoteplayback"
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.65] contrast-[1.12] saturate-[0.9]"
         />
 
-        {/* Deep Night Shadow Vignette (top, bottom, and side shading) */}
+        {/* Deep Night Shadow Vignette */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
               'linear-gradient(180deg, rgba(7,6,6,0.94) 0%, rgba(7,6,6,0.38) 28%, rgba(7,6,6,0.45) 72%, rgba(7,6,6,0.96) 100%), linear-gradient(90deg, rgba(7,6,6,0.92) 0%, rgba(7,6,6,0.68) 48%, rgba(7,6,6,0.32) 100%)',
@@ -56,14 +43,14 @@ export const NightExperienceSection: React.FC = () => {
         />
 
         {/* Content */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="max-w-2xl">
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4A843]/40 bg-[#0B0A09]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#E9C46A] shadow-md"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4A843]/40 bg-[#0B0A09]/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#E9C46A] shadow-md sm:text-xs"
             >
               <Moon className="h-3.5 w-3.5 text-[#D4A843]" />
               <span>Turno Noche · 5:30 p.m. – 10:30 p.m.</span>
@@ -74,7 +61,7 @@ export const NightExperienceSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.95, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl leading-[0.98]"
+              className="font-display mt-4 text-3xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl leading-[0.98]"
             >
               Noches de Plancha en{' '}
               <span className="text-[#D4A843]">The Crown</span>
@@ -110,17 +97,6 @@ export const NightExperienceSection: React.FC = () => {
             </motion.div>
           </div>
         </div>
-
-        {/* Subtle Play/Pause Video Control */}
-        <button
-          type="button"
-          onClick={togglePlayback}
-          aria-label={isPaused ? 'Reproducir video de fondo' : 'Pausar video de fondo'}
-          title={isPaused ? 'Reproducir' : 'Pausar'}
-          className="absolute bottom-4 right-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2A241E] bg-[#0B0A09]/80 text-[#D6CEC2] transition-colors hover:border-[#D4A843] hover:text-[#D4A843] sm:bottom-6 sm:right-6"
-        >
-          {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-        </button>
       </div>
     </section>
   );
