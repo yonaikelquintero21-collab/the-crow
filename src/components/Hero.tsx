@@ -82,31 +82,31 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
           }}
         />
 
-        {/* Side-sliding Hero Content */}
+        {/* Side-sliding Hero Content with smooth editorial pacing */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
             <motion.h1
-              initial={{ opacity: 0, x: -56 }}
+              initial={{ opacity: 0, x: -36 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-6xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-7xl lg:text-8xl leading-[0.95]"
             >
               THE <span className="text-[#D4A843]">CROWN</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, x: -48 }}
+              initial={{ opacity: 0, x: -32 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.75, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.05, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="font-display mt-2 text-2xl font-bold uppercase tracking-wide text-[#E9C46A] sm:text-3xl lg:text-4xl"
             >
               Juguería y Sanguchería Peruana
             </motion.p>
 
             <motion.p
-              initial={{ opacity: 0, x: -40 }}
+              initial={{ opacity: 0, x: -28 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.75, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.05, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 max-w-xl text-base leading-relaxed text-[#E3DDD3] sm:text-lg"
             >
               Sabor peruano al instante en{' '}
@@ -116,9 +116,9 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, x: -32 }}
+              initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.75, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.05, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 flex flex-wrap items-center gap-3.5"
             >
               <a
@@ -199,22 +199,17 @@ export const Hero: React.FC<HeroProps> = ({ onQuickAddCombo }) => {
             </div>
           </div>
 
-          <a
-            href={THE_CROWN_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-start gap-3.5 px-5 py-4 transition-colors hover:bg-[#191512]"
-          >
-            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />
+          <div className="flex items-start gap-3.5 px-5 py-4">
+            <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#B8AFA3]">
-                Pedidos y Delivery
+                Domingos
               </p>
-              <p className="mt-0.5 text-sm font-semibold text-[#D4A843]">
-                Pedir por WhatsApp
+              <p className="mt-0.5 text-sm font-medium text-[#FAF6EE]">
+                8:00–12:30 / 5:30–9:30
               </p>
             </div>
-          </a>
+          </div>
 
           <div className="flex items-start gap-3.5 px-5 py-4">
             <Utensils className="mt-0.5 h-5 w-5 shrink-0 text-[#D4A843]" />

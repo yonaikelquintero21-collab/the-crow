@@ -87,14 +87,9 @@ export const LocationFooter: React.FC = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#D4A843]" />
-                <a
-                  href={THE_CROWN_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[#D4A843] hover:underline transition-colors"
-                >
-                  Pedir por WhatsApp
-                </a>
+                <span className="font-medium text-[#FAF6EE] tabular-nums">
+                  {THE_CROWN_INFO.phoneFull}
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#D4A843]" />

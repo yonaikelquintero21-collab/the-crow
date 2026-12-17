@@ -65,21 +65,37 @@ export const StorefrontGallery: React.FC = () => {
   return (
     <section id="local" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24 overflow-hidden">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-        {/* High-Resolution Crisp Food Spread Photo */}
+        {/* Nocturnal Video Showcase with dark shading */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <div className="relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] shadow-xl">
-            <img
-              src="/images/sabor-peruano.jpg"
-              alt="Hamburguesa artesanal y papas doradas de The Crown en Ica"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-            <div className="border-t border-[#2A241E] bg-[#141210] px-5 py-4 flex items-center justify-between gap-4">
+          <div className="relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#070606] shadow-2xl">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden">
+              <video
+                src="/videos/crown-night-2.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="Ambiente nocturno en The Crown Ica"
+                className="h-full w-full object-cover object-center brightness-[0.64] contrast-[1.12] saturate-[0.88]"
+              />
+              {/* Deep night shading vignette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at center, rgba(7,6,6,0.12) 25%, rgba(7,6,6,0.88) 100%), linear-gradient(180deg, rgba(7,6,6,0.55) 0%, rgba(7,6,6,0.15) 45%, rgba(7,6,6,0.9) 100%)',
+                }}
+              />
+            </div>
+            <div className="border-t border-[#2A241E] bg-[#100E0C] px-5 py-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5 text-sm text-[#FAF6EE]">
                 <MapPin className="h-4 w-4 shrink-0 text-[#D4A843]" />
                 <span>{THE_CROWN_INFO.address}</span>
@@ -101,8 +117,8 @@ export const StorefrontGallery: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
           <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl">

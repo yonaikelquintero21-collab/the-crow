@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Phone, Menu, X, Instagram } from 'lucide-react';
+import { ShoppingBag, Menu, X, Instagram } from 'lucide-react';
 import { THE_CROWN_INFO } from '../data/menuData';
 
 interface NavbarProps {
@@ -87,16 +87,6 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#2A241E] text-[#D6CEC2] transition-colors hover:border-[#D4A843] hover:text-[#D4A843] sm:inline-flex"
           >
             <TikTokIcon className="h-4 w-4" />
-          </a>
-
-          <a
-            href={THE_CROWN_INFO.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full border border-[#D4A843]/40 px-3.5 py-2 text-xs font-semibold text-[#D4A843] transition-colors hover:bg-[#D4A843]/10 md:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            <span>WhatsApp</span>
           </a>
 
           <button

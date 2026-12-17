@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Moon, Flame, ArrowDown, Pause, Play, MessageCircle } from 'lucide-react';
-import { THE_CROWN_INFO } from '../data/menuData';
+import { Moon, Flame, ArrowDown, Pause, Play } from 'lucide-react';
 
 export const NightExperienceSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -62,8 +61,8 @@ export const NightExperienceSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 rounded-full border border-[#D4A843]/40 bg-[#0B0A09]/80 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#E9C46A] shadow-md"
             >
               <Moon className="h-3.5 w-3.5 text-[#D4A843]" />
@@ -71,10 +70,10 @@ export const NightExperienceSection: React.FC = () => {
             </motion.div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.95, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="font-display mt-4 text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl lg:text-6xl leading-[0.98]"
             >
               Noches de Plancha en{' '}
@@ -84,8 +83,8 @@ export const NightExperienceSection: React.FC = () => {
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.95, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 max-w-xl text-sm leading-relaxed text-[#E3DDD3] sm:text-base lg:text-lg"
             >
               Cuando cae la noche en Ica, la plancha se enciende al máximo. Disfruta nuestras
@@ -96,8 +95,8 @@ export const NightExperienceSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.95, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 flex flex-wrap items-center gap-3"
             >
               <a
@@ -107,16 +106,6 @@ export const NightExperienceSection: React.FC = () => {
                 <Flame className="h-4 w-4" />
                 <span>Ver Carta Nocturna</span>
                 <ArrowDown className="h-4 w-4" />
-              </a>
-
-              <a
-                href={THE_CROWN_INFO.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D4A843]/45 bg-[#0B0A09]/80 px-5 py-3 text-sm font-semibold text-[#FAF6EE] transition-colors hover:border-[#D4A843] hover:text-[#D4A843]"
-              >
-                <MessageCircle className="h-4 w-4 text-[#D4A843]" />
-                <span>Pedir por WhatsApp</span>
               </a>
             </motion.div>
           </div>

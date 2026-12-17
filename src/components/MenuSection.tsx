@@ -58,10 +58,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onAddItem }) => {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         >
           <div>
@@ -143,13 +143,13 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ onAddItem }) => {
                 return (
                   <motion.article
                     key={item.id}
-                    initial={{ opacity: 0, x: -36 }}
+                    initial={{ opacity: 0, x: -28 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: 0.12 }}
                     transition={{
-                      duration: 0.5,
-                      delay: Math.min((idx % 3) * 0.08, 0.24),
-                      ease: [0.16, 1, 0.3, 1],
+                      duration: 0.8,
+                      delay: Math.min((idx % 3) * 0.12, 0.24),
+                      ease: [0.22, 1, 0.36, 1],
                     }}
                     className="group flex flex-col overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] transition-colors hover:border-[#D4A843]/40"
                   >

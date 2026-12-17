@@ -17,8 +17,8 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="mb-10 max-w-2xl"
       >
         <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl">
@@ -34,10 +34,10 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Large Feature Panel */}
         <motion.article
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           className="group relative overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] lg:col-span-7 flex flex-col justify-between"
         >
           <div className="relative h-72 sm:h-80 overflow-hidden">
@@ -81,10 +81,10 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
           {[royalGourmet, polloCrocante].map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.9, delay: idx * 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#2A241E] bg-[#141210] sm:flex-row lg:flex-row"
             >
               <div className="relative h-48 w-full shrink-0 overflow-hidden sm:h-auto sm:w-44">
