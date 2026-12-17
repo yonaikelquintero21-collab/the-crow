@@ -45,11 +45,11 @@ export const Navbar: React.FC<NavbarProps> = ({ cartCount, onOpenCart }) => {
             className="h-11 w-11 rounded-full border border-[#D4A843]/60 object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <div>
-            <span className="font-display block text-lg font-bold tracking-tight text-[#FAF6EE] leading-none">
-              {THE_CROWN_INFO.brand}
+            <span className="font-display block text-2xl font-extrabold uppercase tracking-tight leading-none text-[#FAF6EE]">
+              THE <span className="text-[#D4A843]">CROWN</span>
             </span>
-            <span className="block text-[11px] font-medium tracking-wide text-[#D4A843] mt-0.5">
-              Juguería &amp; Sanguchería Peruana
+            <span className="block text-[11px] font-medium tracking-wide text-[#B8AFA3] mt-0.5">
+              Juguería y Sanguchería · Ica
             </span>
           </div>
         </a>

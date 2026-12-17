@@ -21,12 +21,12 @@ export const FeaturedCombos: React.FC<FeaturedCombosProps> = ({ onAddItem }) => 
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="mb-10 max-w-2xl"
       >
-        <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-4xl">
-          Favoritos que Enamoran
+        <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl">
+          Especialidades <span className="text-[#D4A843]">de la Casa</span>
         </h2>
         <p className="mt-3 text-base text-[#B8AFA3]">
-          Desde un desayuno con pan de masa madre y jugo recién exprimido hasta una cena contundente
-          salida de la plancha.
+          Sánguches cargados, pollo extra crocante y jugos naturales bien fríos para cualquier hora
+          del día.
         </p>
       </motion.div>
 

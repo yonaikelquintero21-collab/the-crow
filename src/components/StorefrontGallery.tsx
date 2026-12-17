@@ -105,14 +105,13 @@ export const StorefrontGallery: React.FC = () => {
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6"
         >
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-4xl">
-            Sabor Peruano en el Corazón de Ica
+          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#FAF6EE] sm:text-5xl">
+            Sabor Peruano <span className="text-[#D4A843]">en Ica</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#D6CEC2]">
-            En <strong className="text-[#FAF6EE]">The Crown</strong> cada mañana y cada noche tienen
-            un sabor especial. Preparamos jugos de pura fruta fresca y sánguches artesanales al
-            momento, con el cariño y la sazón que nos caracteriza en la Av. J.J. Elías. Ven a
-            compartir en nuestro local o pide directo a tu puerta.
+            En <strong className="text-[#FAF6EE]">The Crown</strong> preparamos cada pedido al
+            instante: frutas seleccionadas para nuestros jugos y carnes jugosas a la plancha en
+            Av. J.J. Elías 430. Pide para comer aquí, llevar o por delivery.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
